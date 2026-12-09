@@ -1,0 +1,612 @@
+{
+  "all_order_degree": {
+    "counts": {
+      "degree_hypothesis": 80168,
+      "degree_with_failed_packing_criterion": 19607,
+      "high_clique_overlap": 57325,
+      "high_order_branch": 76423,
+      "packing_branch": 3745,
+      "packing_equality": 2305,
+      "triples": 357760
+    },
+    "order_grid": [
+      1,
+      128
+    ],
+    "scalar_witnesses": [
+      {
+        "delta": 4855,
+        "j": 3,
+        "n": 5832,
+        "omega": 972,
+        "residual_Y": 2262
+      },
+      {
+        "delta": 27643,
+        "j": 4,
+        "n": 32768,
+        "omega": 5120,
+        "residual_Y": 13306
+      },
+      {
+        "delta": 1802235,
+        "j": 8,
+        "n": 2097152,
+        "omega": 294912,
+        "residual_Y": 933882
+      },
+      {
+        "delta": 20653051,
+        "j": 12,
+        "n": 23887872,
+        "omega": 3234816,
+        "residual_Y": 11031546
+      },
+      {
+        "delta": 444799995,
+        "j": 20,
+        "n": 512000000,
+        "omega": 67200000,
+        "residual_Y": 243839994
+      },
+      {
+        "delta": 7482638331,
+        "j": 32,
+        "n": 8589934592,
+        "omega": 1107296256,
+        "residual_Y": 4164943866
+      }
+    ]
+  },
+  "dense_pairs": [
+    {
+      "chi": 1,
+      "completed_clique": 10,
+      "cross_density": "0",
+      "cyclic_present_matching_size": 0,
+      "m": 1,
+      "minimum_interval_cover": 1,
+      "missing_degree_per_pair": 1,
+      "missing_edges_per_pair": 1,
+      "missing_matching_deficiency": 0,
+      "omega": 1,
+      "worst_unmatched_per_side_at_this_density": 1
+    },
+    {
+      "chi": 2,
+      "completed_clique": 20,
+      "cross_density": "0",
+      "cyclic_present_matching_size": 0,
+      "m": 2,
+      "minimum_interval_cover": 1,
+      "missing_degree_per_pair": 2,
+      "missing_edges_per_pair": 4,
+      "missing_matching_deficiency": 0,
+      "omega": 2,
+      "worst_unmatched_per_side_at_this_density": 2
+    },
+    {
+      "chi": 7,
+      "completed_clique": 70,
+      "cross_density": "5/7",
+      "cyclic_present_matching_size": 7,
+      "m": 7,
+      "minimum_interval_cover": 4,
+      "missing_degree_per_pair": 2,
+      "missing_edges_per_pair": 14,
+      "missing_matching_deficiency": 0,
+      "omega": 7,
+      "worst_unmatched_per_side_at_this_density": 2
+    },
+    {
+      "chi": 16,
+      "completed_clique": 160,
+      "cross_density": "13/16",
+      "cyclic_present_matching_size": 16,
+      "m": 16,
+      "minimum_interval_cover": 6,
+      "missing_degree_per_pair": 3,
+      "missing_edges_per_pair": 48,
+      "missing_matching_deficiency": 0,
+      "omega": 16,
+      "worst_unmatched_per_side_at_this_density": 3
+    },
+    {
+      "chi": 31,
+      "completed_clique": 310,
+      "cross_density": "28/31",
+      "cyclic_present_matching_size": 31,
+      "m": 31,
+      "minimum_interval_cover": 11,
+      "missing_degree_per_pair": 3,
+      "missing_edges_per_pair": 93,
+      "missing_matching_deficiency": 0,
+      "omega": 31,
+      "worst_unmatched_per_side_at_this_density": 3
+    },
+    {
+      "chi": 64,
+      "completed_clique": 640,
+      "cross_density": "15/16",
+      "cyclic_present_matching_size": 64,
+      "m": 64,
+      "minimum_interval_cover": 16,
+      "missing_degree_per_pair": 4,
+      "missing_edges_per_pair": 256,
+      "missing_matching_deficiency": 0,
+      "omega": 64,
+      "worst_unmatched_per_side_at_this_density": 4
+    },
+    {
+      "chi": 125,
+      "completed_clique": 1250,
+      "cross_density": "24/25",
+      "cyclic_present_matching_size": 125,
+      "m": 125,
+      "minimum_interval_cover": 25,
+      "missing_degree_per_pair": 5,
+      "missing_edges_per_pair": 625,
+      "missing_matching_deficiency": 0,
+      "omega": 125,
+      "worst_unmatched_per_side_at_this_density": 5
+    }
+  ],
+  "finite_graphs": {
+    "all_orders_1_to_7": [
+      1,
+      2,
+      4,
+      11,
+      34,
+      156,
+      1044
+    ],
+    "certified_private_ends": 0,
+    "deficient_tutte_witnesses": 1321,
+    "frames": 4058,
+    "graphs": 1252,
+    "graphs_with_forced_singletons": 503,
+    "k4_free_graphs": 851,
+    "partitions_with_multiple_singletons": 1466,
+    "partitions_with_shared_ends": 677,
+    "singleton_count_hypotheses_with_exposed_vertices": 0,
+    "small_release_checks": 5607,
+    "triangle_free_orders_1_to_8": [
+      1,
+      2,
+      3,
+      7,
+      14,
+      38,
+      107,
+      410
+    ]
+  },
+  "matching_examples": {
+    "cycle_blowups": [
+      {
+        "independence": 4000,
+        "min_degree": 4000,
+        "order": 10000,
+        "unmatched": 0
+      },
+      {
+        "independence": 4002,
+        "min_degree": 4002,
+        "order": 10005,
+        "unmatched": 1
+      }
+    ],
+    "private_leaf_sizes": [
+      3,
+      4
+    ],
+    "triangle_paths": [
+      {
+        "deficiency_by_triangle_count": [
+          0,
+          1,
+          0
+        ],
+        "internal_vertices": 0
+      },
+      {
+        "deficiency_by_triangle_count": [
+          0,
+          1,
+          0
+        ],
+        "internal_vertices": 2
+      },
+      {
+        "deficiency_by_triangle_count": [
+          0,
+          1,
+          0
+        ],
+        "internal_vertices": 4
+      },
+      {
+        "deficiency_by_triangle_count": [
+          0,
+          1,
+          0
+        ],
+        "internal_vertices": 8
+      },
+      {
+        "deficiency_by_triangle_count": [
+          0,
+          1,
+          0
+        ],
+        "internal_vertices": 12
+      }
+    ]
+  },
+  "pentagon_families": [
+    {
+      "alpha": 14,
+      "chi": 7,
+      "chi_f": "75/14",
+      "chi_minus_chi_f": "23/14",
+      "chromatic_drop": 2,
+      "delta": 12,
+      "edited_chi": 5,
+      "n": 75,
+      "normalized_cut_norm": "2/375",
+      "omega": 4,
+      "p": 15,
+      "reed_palette": 9,
+      "removed_edges": 15,
+      "t": 1,
+      "vertex_critical": false
+    },
+    {
+      "alpha": 14,
+      "chi": 13,
+      "chi_f": "75/7",
+      "chi_minus_chi_f": "16/7",
+      "chromatic_drop": 4,
+      "delta": 27,
+      "edited_chi": 9,
+      "n": 150,
+      "normalized_cut_norm": "1/375",
+      "omega": 8,
+      "p": 15,
+      "reed_palette": 18,
+      "removed_edges": 30,
+      "t": 2,
+      "vertex_critical": false
+    },
+    {
+      "alpha": 14,
+      "chi": 20,
+      "chi_f": "225/14",
+      "chi_minus_chi_f": "55/14",
+      "chromatic_drop": 7,
+      "delta": 42,
+      "edited_chi": 13,
+      "n": 225,
+      "normalized_cut_norm": "2/1125",
+      "omega": 12,
+      "p": 15,
+      "reed_palette": 28,
+      "removed_edges": 45,
+      "t": 3,
+      "vertex_critical": false
+    },
+    {
+      "alpha": 14,
+      "chi": 33,
+      "chi_f": "375/14",
+      "chi_minus_chi_f": "87/14",
+      "chromatic_drop": 11,
+      "delta": 72,
+      "edited_chi": 22,
+      "n": 375,
+      "normalized_cut_norm": "2/1875",
+      "omega": 20,
+      "p": 15,
+      "reed_palette": 47,
+      "removed_edges": 75,
+      "t": 5,
+      "vertex_critical": true
+    },
+    {
+      "alpha": 14,
+      "chi": 78,
+      "chi_f": "450/7",
+      "chi_minus_chi_f": "96/7",
+      "chromatic_drop": 26,
+      "delta": 177,
+      "edited_chi": 52,
+      "n": 900,
+      "normalized_cut_norm": "1/2250",
+      "omega": 48,
+      "p": 15,
+      "reed_palette": 113,
+      "removed_edges": 180,
+      "t": 12,
+      "vertex_critical": true
+    },
+    {
+      "alpha": 4,
+      "chi": 8,
+      "chi_f": "25/4",
+      "chi_minus_chi_f": "7/4",
+      "chromatic_drop": 3,
+      "delta": 12,
+      "edited_chi": 5,
+      "n": 25,
+      "normalized_cut_norm": "2/125",
+      "omega": 4,
+      "p": 5,
+      "reed_palette": 9,
+      "removed_edges": 5,
+      "t": 1,
+      "vertex_critical": true
+    },
+    {
+      "alpha": 4,
+      "chi": 15,
+      "chi_f": "25/2",
+      "chi_minus_chi_f": "5/2",
+      "chromatic_drop": 5,
+      "delta": 27,
+      "edited_chi": 10,
+      "n": 50,
+      "normalized_cut_norm": "1/125",
+      "omega": 8,
+      "p": 5,
+      "reed_palette": 18,
+      "removed_edges": 10,
+      "t": 2,
+      "vertex_critical": false
+    },
+    {
+      "alpha": 4,
+      "chi": 23,
+      "chi_f": "75/4",
+      "chi_minus_chi_f": "17/4",
+      "chromatic_drop": 8,
+      "delta": 42,
+      "edited_chi": 15,
+      "n": 75,
+      "normalized_cut_norm": "2/375",
+      "omega": 12,
+      "p": 5,
+      "reed_palette": 28,
+      "removed_edges": 15,
+      "t": 3,
+      "vertex_critical": true
+    },
+    {
+      "alpha": 4,
+      "chi": 30,
+      "chi_f": "25",
+      "chi_minus_chi_f": "5",
+      "chromatic_drop": 10,
+      "delta": 57,
+      "edited_chi": 20,
+      "n": 100,
+      "normalized_cut_norm": "1/250",
+      "omega": 16,
+      "p": 5,
+      "reed_palette": 37,
+      "removed_edges": 20,
+      "t": 4,
+      "vertex_critical": false
+    },
+    {
+      "alpha": 4,
+      "chi": 38,
+      "chi_f": "125/4",
+      "chi_minus_chi_f": "27/4",
+      "chromatic_drop": 13,
+      "delta": 72,
+      "edited_chi": 25,
+      "n": 125,
+      "normalized_cut_norm": "2/625",
+      "omega": 20,
+      "p": 5,
+      "reed_palette": 47,
+      "removed_edges": 25,
+      "t": 5,
+      "vertex_critical": true
+    }
+  ],
+  "private_end_certificate": {
+    "exposed_vertices": 1,
+    "independence_upper": 23,
+    "order": 73,
+    "private_ends": 24,
+    "triangles": 24
+  },
+  "quantitative_degree": {
+    "A": 100,
+    "counts": {
+      "cores": 430,
+      "first_release_rows": 4086,
+      "large_a": 107,
+      "parity_even": 430,
+      "parity_odd": 430,
+      "second_release_rows": 1922,
+      "small_a": 323
+    },
+    "first_loss_constant": 6,
+    "height_constant": 84,
+    "matching_a_min": 4000,
+    "n_star": 1,
+    "packed_weight_constant": 85,
+    "rational_certificate": {
+      "ambient_and_core_rows": 288,
+      "lower_margins": {
+        "first_release_coefficient_minus_half_sigma": "40499936999999/81000000000000",
+        "large_a_branch_min_degree_over_a_minus_99_percent": "123/12500",
+        "large_a_branch_residual_order_over_a_minus_five_halves": "49997/100000",
+        "matching_edge_lower_minus_upper_over_a_squared": "2127/5000",
+        "packed_fraction_minus_three_w_over_m": "1/1800000",
+        "second_release_coefficient_over_sigma": "80994644999993/81000000000000",
+        "small_a_branch_m_minus_7h_minus_8a_over_m": "1124951/2250000"
+      }
+    }
+  },
+  "release_examples": [
+    {
+      "active_cells": [],
+      "simultaneous_exchanges": 0
+    },
+    {
+      "active_cells": [
+        0
+      ],
+      "simultaneous_exchanges": 3
+    },
+    {
+      "active_cells": [
+        0,
+        1
+      ],
+      "simultaneous_exchanges": 7
+    },
+    {
+      "active_cells": [
+        0,
+        1,
+        2
+      ],
+      "simultaneous_exchanges": 17
+    },
+    {
+      "active_cells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "simultaneous_exchanges": 35
+    }
+  ],
+  "rounding_and_cuts": {
+    "cuts": [
+      {
+        "bound": 4,
+        "chi": 3,
+        "crossing_edges": 4,
+        "k": 2,
+        "minimum_conflicts": 1,
+        "number_of_permutations": 8
+      },
+      {
+        "bound": 4,
+        "chi": 4,
+        "crossing_edges": 3,
+        "k": 3,
+        "minimum_conflicts": 1,
+        "number_of_permutations": 36
+      },
+      {
+        "bound": 2,
+        "chi": 2,
+        "crossing_edges": 1,
+        "k": 2,
+        "minimum_conflicts": 0,
+        "number_of_permutations": 4
+      }
+    ],
+    "substitutions": [
+      {
+        "bags": 2,
+        "twice_excess": -2,
+        "twice_upper_bound": 5
+      },
+      {
+        "bags": 3,
+        "twice_excess": -3,
+        "twice_upper_bound": 6
+      },
+      {
+        "bags": 5,
+        "twice_excess": -1,
+        "twice_upper_bound": 10
+      },
+      {
+        "bags": 1,
+        "twice_excess": 1,
+        "twice_upper_bound": 3
+      }
+    ]
+  },
+  "scope": "Exact finite computations and constructive certificates; the general theorems are proved analytically.",
+  "seven_cycle_blowups": [
+    {
+      "K": 3,
+      "alpha": 3,
+      "b": 1,
+      "chi": 3,
+      "delta": 2,
+      "n": 7,
+      "omega": 2,
+      "reed_equality": true,
+      "vertex_critical": true
+    },
+    {
+      "K": 5,
+      "alpha": 3,
+      "b": 2,
+      "chi": 5,
+      "delta": 5,
+      "n": 14,
+      "omega": 4,
+      "reed_equality": true,
+      "vertex_critical": false
+    },
+    {
+      "K": 8,
+      "alpha": 3,
+      "b": 3,
+      "chi": 7,
+      "delta": 8,
+      "n": 21,
+      "omega": 6,
+      "reed_equality": false,
+      "vertex_critical": false
+    },
+    {
+      "K": 10,
+      "alpha": 3,
+      "b": 4,
+      "chi": 10,
+      "delta": 11,
+      "n": 28,
+      "omega": 8,
+      "reed_equality": true,
+      "vertex_critical": true
+    },
+    {
+      "K": 13,
+      "alpha": 3,
+      "b": 5,
+      "chi": 12,
+      "delta": 14,
+      "n": 35,
+      "omega": 10,
+      "reed_equality": false,
+      "vertex_critical": false
+    },
+    {
+      "K": 15,
+      "alpha": 3,
+      "b": 6,
+      "chi": 14,
+      "delta": 17,
+      "n": 42,
+      "omega": 12,
+      "reed_equality": false,
+      "vertex_critical": false
+    }
+  ],
+  "status": "PASS",
+  "version": "1.0.0"
+}

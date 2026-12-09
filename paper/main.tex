@@ -1,0 +1,680 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reed's bound above two thirds of the order},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ord}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\dd}{\operatorname{def}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Reed's bound above two thirds of the order}
+\author{Qian Peng\thanks{Corresponding author. E-mail: \texttt{qianpeng@student.unimelb.edu.au}. ORCID: \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+  \and Peiwei Wu\thanks{ORCID: \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reed conjectured that a graph of maximum degree $\Delta$ and clique number
+$\omega$ is colorable with $\ceil{(\Delta+\omega+1)/2}$ colors.
+We prove the conjectured bound for $n$-vertex graphs with
+$\Delta\ge 2n/3+100n^{5/6}$, and at every order for $\Delta\ge7n/8$.
+We use a clique partition in the complement of a critical induced subgraph.
+A bound on its singleton classes permits an exchange that enlarges its
+triangle-free remainder. A matching argument then recovers the rounded
+bound. As a consequence of the Ramsey--Tur\'an theorem for $K_4$, the
+same coloring bound holds for sufficiently large graphs with independence
+number at most three and clique number at most a sufficiently small
+constant fraction of the order.
+\end{abstract}
+
+\section{Introduction}
+For a nonempty finite simple graph $G$ write $n=\ord{V(G)}$,
+$\Delta=\Delta(G)$, $\omega=\omega(G)$ and
+$K(G)=\ceil{(\Delta+\omega+1)/2}$. Reed~\cite{reed} conjectured that
+$\chi(G)\le K(G)$. One line of work bounds $\chi$ by a convex
+combination of $\Delta+1$ and $\omega$, using sparsity in neighborhoods
+\cite{kingreed,bpp,hurley}. Another relates the maximum degree to the order.
+Randerath and Schiermeyer~\cite{rs} proved the bound, in particular,
+for $\Delta\ge n-4$. Kohl and Schiermeyer~\cite{kohl} proved it when
+$\Delta\ge n-\alpha(G)-4$, and for graphs with $\alpha(G)\le2$.
+Here $\alpha$ denotes independence number. We seek a degree condition
+that allows arbitrary clique number, minimum degree and components.
+
+\begin{theorem}\label{thm:main}
+If $n\ge1$ and $\Delta\ge 2n/3+100n^{5/6}$, then $\chi(G)\le K(G)$.
+Consequently, for every $\xi>0$ the same conclusion holds for
+$\Delta\ge(2/3+\xi)n$ and $n\ge\max\{1,\ceil{(100/\xi)^6}\}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:finite}
+At every order $n\ge1$, the inequality $7K(G)\ge3n+4\omega-3$
+implies $\chi(G)\le K(G)$. The conclusion also holds whenever
+$\Delta\ge7n/8$.
+\end{theorem}
+
+For instance, the first theorem applies at $\Delta\ge3n/4$ for all
+sufficiently large $n$. To compare the order conditions, join each
+position of a $40$-cycle to the next five positions on either side,
+take the complement, and replace each position by a $t$-clique,
+completely joining adjacent bags. The resulting graph has $n=40t$,
+$\Delta=30t-1$, $\omega=6t$ and $\alpha=6$. Indeed six positions
+can be spaced at least six apart, and a clique in the fifth power
+of the cycle fits in six consecutive positions. As $t$ grows,
+Theorem~\ref{thm:main} applies, while both the condition
+$\Delta+\omega\ge n-1$ and the first inequality of
+Theorem~\ref{thm:finite} fail.
+
+Suppose that $K=K(G)$ colors are insufficient and pass to a critical
+induced subgraph $C$. In $H=\cl C$, an edge saves one color over two
+singletons, and a triangle saves two. A maximum triangle packing leaves
+a triangle-free graph for which matching theory controls this saving.
+The resulting edge count proves Theorem~\ref{thm:finite}. To reach
+Theorem~\ref{thm:main} we allow larger cliques, and keep two vertices
+from each of a collection of packed cliques in the triangle-free set
+on which we count degrees. Sections~\ref{sec:bounded}--\ref{sec:rounding}
+give consequences for bounded independence number, a separate application
+of the clique-factor theorem of Knierim and Su, and examples concerning
+fractional coloring.
+
+\section{A critical subgraph and an all-order bound}\label{sec:finite}
+Take $C$ vertex-minimal subject to $\chi(C)>K$. Coloring $C-v$ shows
+that $\chi(C)=K+1$ and $\delta(C)\ge K$. Write
+\[
+ m=\ord{V(C)},\qquad H=\cl C,\qquad a=\alpha(H)=\omega(C),\qquad h=m-2K.
+\]
+Rabern proved the Reed bound when $\chi>\ceil{n/2}$~\cite{rabern}.
+We use the inclusive form $\chi\ge(n+1)/2$ from
+\cite[Section~4]{lonely}. Since $K(C)\le K$, it follows that
+$m\ge2K+2$, hence $h\ge2$. With $d=\delta(H)$ and $D=\Delta(H)$,
+\begin{equation}\label{eq:degrees}
+ d\ge m-1-\Delta\ge h+\omega\ge h+a,\qquad
+ D\le m-1-K=(m+h)/2-1 .
+\end{equation}
+The second lower bound uses $2K\ge\Delta+\omega+1$.
+
+We use the Tutte--Berge formula in the form
+$\dd(J)=\ord{V(J)}-2\nu(J)=\max_S(\odd(J-S)-\ord S)$,
+where $\nu$ is the maximum matching size and $\odd$ counts odd
+components~\cite{west}. Fix a set $S$ attaining the maximum for a
+triangle-free induced subgraph $R$ of $H$. Write $s=\ord S$,
+$u=\dd(R)$, $k=s+u$, and $X=V(R)\setminus S$. Representatives of the
+odd components give $k\le a$. For $x\in X$, its neighbors in $X$ are
+independent. They can be augmented by representatives of all odd
+components except the one containing $x$, if that component is odd.
+Thus $d_R(x)\le (a-k+1)+s=a-u+1$, also when $k=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Choose a maximum collection of $t$ vertex-disjoint triangles in $H$,
+let $P$ be their union and take $R=H-P$. Then $R$ is triangle-free.
+The triangles and a maximum matching in $R$, completed by singletons,
+use $(m-t+u)/2\ge K+1$ classes. Hence $t\le h+u-2$. By
+\eqref{eq:degrees} every vertex of $X$ has at least
+$h+u-1\ge t+1$ neighbors in $P$.
+
+Let $b$ be the number of singleton components of $R-S$, and let $Y$
+consist of the vertices in its other components. Then $\alpha(H[Y])\le a-b$.
+Every nonsingleton odd component contains two nonadjacent vertices, so
+$a\ge2k-b$. In particular $3u+s-b\le a+u-s\le2a$.
+In any packed triangle at most one vertex has more than $a-b+2$
+neighbors in $Y$. Otherwise two such vertices can take disjoint edges
+of $Y$ in their respective neighborhoods. For the second edge, discard
+the two endpoints of the first and use $\alpha(H[Y])\le a-b$.
+The two resulting triangles would replace one. Consequently
+$e_H(P,Y)\le t(D+2(a-b)+4)$, whereas
+\begin{align*}
+ \ord Y-D-2(a-b)-4
+ &\ge K-3t-s+b-2a-3\\
+ &\ge K-3h-2a+3-(3u+s-b)\\
+ &\ge 7K-3m-4a+3 .
+\end{align*}
+If $7K\ge3m+4a-3$, then $\ord Y\ge D+2(a-b)+4>0$.
+The lower bound $(t+1)\ord Y$ on the same edge count is impossible,
+including when $t=0$. We have proved the useful necessary condition
+$7K<3m+4a-3$ on the core. Since $m\le n$ and $a\le\omega$, this
+proves the first assertion.
+
+For the second, suppose $8\Delta\ge7n$. If $\Delta+\omega\ge n-1$,
+then $K\ge\ceil{n/2}$. A graph needing $K+1$ colors would satisfy
+Rabern's high-chromatic-number hypothesis, a contradiction.
+If $\Delta+\omega\le n-2$, then
+$7\Delta-\omega\ge8\Delta-n+2\ge6n+2$. Together with
+$2K\ge\Delta+\omega+1$ this gives $7K\ge3n+4\omega-3$.
+These branches cover every integral pair. In particular
+$\omega>n/8+13$ lies in the first branch. For $n<8$ the degree
+hypothesis is empty since $\Delta\le n-1$.
+\end{proof}
+
+The first branch matters. For instance, attach a leaf to a vertex of
+$K_{70}$ and add nine isolates. Then $n=80$, $\Delta=\omega=70$ and
+$K=71$, but $7K=497<517=3n+4\omega-3$.
+There is also a limitation in the triangle count itself. For $j\ge3$
+put $L=j^6$, $n=m=8L$, $a=\omega=L+j^5$, $z=j^4$, $h=4$,
+$K=4L-2$, and $\Delta=2K-a-1$. Set $s=0$, $b=k=u=a-z$ and
+$t=u+2$. Then $t=h+u-2$ and
+$\ord Y=m-3t-b=4L-4j^5+4j^4-6<4L+1=m-1-K$.
+Even the edge count $(t+2)\ord Y$ fits the per-triangle upper bound
+$t(\ord Y+2z+4)$, since $2\ord Y\le t(2z+4)$. These integer data
+satisfy the preceding counting inequalities and the palette parity,
+with $\Delta/n$ tending to $7/8$ from below. Feasibility here concerns
+the inequalities alone.
+
+\section{Clique partitions in the complement}\label{sec:packing}
+Giving a clique $Q$ of order at least three weight $\ord Q-2$ measures
+its contribution relative to classes of size two. Among all clique
+partitions of $H$, maximize the sum $w$ of these weights, then minimize
+the number $\lambda$ of classes. Write $P$ for the union of the large
+classes (those of order at least three) and $R=H-P$. A triangle in $R$
+would increase $w$. The pairs in $R$ form a maximum matching, since
+improving it would decrease $\lambda$ at fixed $w$. Its deficiency $u$
+is the number of singleton classes. Thus
+\begin{equation}\label{eq:partition}
+ 2\lambda=m-w+u,\qquad w\le h+u-2,\qquad \ord P\le3w.
+\end{equation}
+This partition may use more than $\chi(C)$ classes. In a triangle with
+a private leaf at each vertex, packing the triangle gives four classes,
+whereas the three pendant edges suffice.
+
+\begin{lemma}\label{lem:single}
+The partition satisfies $u(u+2)\le m-u$ if $u>0$. In particular
+$u\le\sqrt m$.
+\end{lemma}
+\begin{proof}
+View the partition as a coloring of $C$, and let $I$ be its singleton
+vertices. They form a clique of $C$, by the secondary minimum.
+Each $x\in I$ sees every other class in $C$. A missed pair would give
+a triangle in $R$, and a missed large class could absorb $x$ and gain
+one in weight. Therefore at least $2(\lambda-1)-d_C(x)$ classes
+contain just one neighbor of $x$. Since $\lambda\ge K+1$, this number
+is at least $2K-\Delta\ge a+1$. After excluding the other singletons,
+$x$ has at least $a-u+2$ such neighbors in nonsingleton classes.
+Call these vertices the ends belonging to $x$.
+
+Every end $v$ belonging to $x$ sees all of $I$ in $C$. Swap $v$
+and $x$ and observe that merging the newly exposed $v$ with a missed
+singleton would improve the partition. Distinct ends belonging to
+distinct singletons lie in different classes, by the just-proved
+adjacencies and uniqueness in the target class. Swapping both
+singletons into those classes shows that their two ends are adjacent.
+These are the length-one exchanges in Rabern's constrained
+lonely-path argument~\cite[Section~5]{lonely}.
+
+An end belonging to two or more singletons is consequently adjacent
+to every other end. If $x$ had no private end, all its ends together
+with $I$ would induce a clique of order at least $u+(a-u+2)>a$.
+Thus every singleton has a private end. Taking one per singleton,
+all the shared ends, and $I$ gives a clique, so at most $a-2u$ ends
+are shared. Each singleton has at least $u+2$ private ends, all outside
+$I$ and distinct across singletons.
+\end{proof}
+
+For a packed triangle with one vertex having many neighbors in $R$,
+we can place that vertex on an edge of $R$ and release the other two.
+If released vertices from three triangles formed another triangle,
+one could carry out the three replacements disjointly and pack a
+fourth triangle. The same observation applies to a larger clique
+whenever all but two of its vertices can be given disjoint edges.
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:release}
+Fix an integer $M\ge3$. In a packed clique $Q$ of order between $3$
+and $M$, mark a vertex if it has more than $a+6M+3$ neighbors in $R$.
+Write $g_Q=\ord Q-2$ and $p_Q$ for its number of marks. Then $p_Q\le g_Q$.
+If $p_Q=g_Q$, add the two unmarked vertices to $U$, initially $V(R)$.
+Let $Z$ consist of all marked vertices and all vertices of cliques of
+order greater than $M$. Let $B=V(H)\setminus(U\cup Z)$. Put
+$L=\sum_{3\le\ord Q\le M}(g_Q-p_Q)$, let $\ell$ count the cliques
+larger than $M$, and write $r_0=\ord{V(R)}$. Then $H[U]$ is triangle-free,
+\begin{equation}\label{eq:classes}
+ |Z|=w-L+2\ell,\qquad |B|\le3L,\qquad e_H(B,R)\le3L(a+6M+3),
+\end{equation}
+and
+\begin{equation}\label{eq:release}
+ (h-w-2\ell)r_0+L\bigl(r_0-3(a+6M+3)\bigr)\le0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $g_Q+1$ vertices of $Q$ were marked, they could take disjoint edges
+in their neighborhoods in $R$ and replace $Q$ by $g_Q+1$ triangles.
+At each choice more than $a$ neighbors remain, so an edge exists.
+Uncovered vertices may be made singletons. This would increase $w$.
+
+A triangle in $U$ uses released vertices of at most three cliques.
+Remove those cliques. For each removed $Q$, use its $g_Q$ marked
+vertices on disjoint edges in $R$, avoiding the proposed triangle and
+the endpoints of preceding choices. There are at most $3M$ choices
+and at most $6M+3$ forbidden vertices at any step. These replacements
+restore all the removed weight. The additional triangle contradicts
+maximality. This also covers a proposed triangle entirely in $R$.
+
+The formula for $|Z|$ counts the two extra vertices in each large
+clique of order greater than $M$. Each positive deficit $g_Q-p_Q$
+accounts for $g_Q-p_Q+2\le3(g_Q-p_Q)$ vertices of $B$, all unmarked.
+This proves~\eqref{eq:classes}. In $U$ the neighborhood of each vertex
+is independent, so it has at most $a$ neighbors there and at least
+$h$ in $Z\cup B$, by~\eqref{eq:degrees}. Summing over $V(R)$ gives
+$h r_0\le |Z|r_0+e_H(B,R)$, which is~\eqref{eq:release}.
+\end{proof}
+
+\begin{lemma}\label{lem:match}
+Let $J$ be a triangle-free graph of order $N$. Suppose an integer
+$a\ge4000$ satisfies $\alpha(J)\le a$, $5a/2\le N\le16a$, and
+$\delta(J)\ge99a/100$. Then $\dd(J)\le1$.
+\end{lemma}
+\begin{proof}
+Suppose the deficiency is at least two. A Tutte--Berge set $S$ of size
+$s$ gives $k\ge s+2$ odd components in $J-S$, and $k\le a$.
+Two such components have independent neighborhoods of size at least
+$\delta(J)-s$ apiece, so $s\ge\delta(J)-a/2\ge49a/100$.
+The smallest odd component has order at most $N/k<33$. A vertex in
+it gives $s\ge\delta(J)-32\ge98a/100$.
+
+Let $b$ of the components be singletons and let $Y$ consist of all
+vertices outside $S$ and these singletons. Independence across
+components gives $b\ge2k-a\ge96a/100$. All edges at the singletons
+go to $S$, and $\Delta(J)\le a$. Thus
+$e_J(S,Y)\le sa-b\delta(J)\le(1-.96\cdot .99)a^2$.
+But $|Y|\ge N-2a\ge a/2$, and $\alpha(J[Y])\le a-b\le .04a$.
+Triangle-freeness gives $\Delta(J[Y])\le .04a$, so each vertex of
+$Y$ needs at least $.95a$ neighbors in $S$. The resulting lower
+bound $.475a^2$ contradicts the upper bound.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{The two-thirds density bound}
+The scalar example in Section~\ref{sec:finite} shows why counting
+from a maximum triangle packing stalls just below $7n/8$.
+The singleton bound and the exchange in Lemma~\ref{lem:release}
+make $B$ small. Counting from every vertex of the enlarged triangle-free
+set $U$ then forces $m$ close to $2K$. Lemma~\ref{lem:match} supplies
+the last unit of precision when $a$ is large, allowing a second
+application of the exchange at the exact palette.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that the stated degree hypothesis holds in a counterexample
+and use its core from Section~\ref{sec:finite}. Put $x=\sqrt m$ and
+\[
+ \sigma=m-3(h+a)\ge3\Delta-2m+3\ge300m^{5/6},\qquad E=mx/\sigma .
+\]
+The first inequality follows from $h+a\le m-1-\Delta$, and the
+second from $m\le n$. Since $\sigma\le m$, we have $m^{1/6}\ge300$,
+$E\ge x$ and $x/\sigma\le1/300^3$.
+
+Take $M=\fl x$. This is at least three, $\ell\le m/(M+1)\le x$,
+and $w\le h+x$ by Lemma~\ref{lem:single}. Since $r_0\ge m-3w$,
+\[
+ r_0-3(a+6M+3)\ge\sigma-21x-9\ge\sigma/2 .
+\]
+From~\eqref{eq:release} it follows that
+$L\sigma/2\le(w+2\ell-h)r_0\le3xm$.
+Hence $L\le6E$, $|B|\le18E$, $|Z|\le h+3x$ and
+$|U|\ge m-h-21E$. Counting edges between $U$ and $Z$ in both directions gives
+\[
+ h(m-h)-39mE\le h|U|-m|B|\le e_H(U,Z)
+ \le (h+3x)(m+h)/2\le h(m+h)/2+3mE .
+\]
+Here $h\le m$, and each vertex of $U$ has at least $h$ neighbors
+outside $U$. Subtracting and doubling gives
+$h(m-3h)\le84mE$. As $m-3h\ge\sigma$, we obtain
+\begin{equation}\label{eq:smallcore}
+ h\le\frac{84m^{5/2}}{\sigma^2}\le\frac{84\sigma}{300^3},
+ \qquad w\le\frac{85\sigma}{300^3},
+ \qquad |P|\le3w<\frac{m}{100000}.
+\end{equation}
+
+If $a\le m/16$, then $m-7h-8a>0$ by~\eqref{eq:smallcore}.
+Since $2K=m-h$, this implies $7K\ge3m+4a-3$, contradicting the
+core estimate in the proof of Theorem~\ref{thm:finite}. This branch
+includes $a=1,2$ and requires no positive lower bound on $u$.
+
+Suppose $a>m/16$. We have $a\ge4000$ because $m\ge300^6$.
+Also $a\le m/3$, and $m-m/100000\le r_0\le m$, whence
+$5a/2\le r_0\le16a$. Finally
+$\delta(R)\ge d-|P|\ge a-m/100000\ge99a/100$.
+Lemma~\ref{lem:match} gives $u\le1$. Thus~\eqref{eq:partition}
+gives $w\le h-1$, also when $u=0$.
+
+Apply Lemma~\ref{lem:release} with $M=\max\{3,w+2\}$. Every packed
+clique has order at most $w+2$, so $\ell=0$. The coefficient of $L$
+in~\eqref{eq:release} is at least
+\[
+ \sigma+3h-3w-18(w+3)-9\ge\sigma-21w-63>0
+\]
+by~\eqref{eq:smallcore} and $\sigma\ge300m^{5/6}$.
+The other term is at least $r_0>0$, a contradiction even if $w=0$.
+This proves the assertion with $A=100$ and $n_*=1$. For the
+fixed-margin statement, $\xi n\ge100n^{5/6}$ as soon as
+$n\ge(100/\xi)^6$.
+\end{proof}
+
+\section{Graphs of independence number at most three}\label{sec:bounded}
+\begin{corollary}\label{cor:three}
+There are absolute constants $\beta>0$ and $n_1$ such that
+$n\ge n_1$, $\alpha(G)\le3$ and $\omega(G)\le\beta n$ imply
+$\chi(G)\le K(G)$.
+\end{corollary}
+\begin{proof}
+Szemer\'edi's Ramsey--Tur\'an theorem for $K_4$ gives
+$e(F)\le(1/8+o(1))n^2$ for a $K_4$-free graph with $\alpha(F)=o(n)$,
+as in Fox, Loh and Zhao~\cite{flz}. In particular, there are
+$\beta>0,n_2$ such that $\alpha(F)\le\beta n$, $n\ge n_2$ imply
+$e(F)\le(1/8+1/96)n^2$ in this class. Failure would give a sequence
+with $\beta=1/i$, $n\ge i$, violating the asymptotic theorem.
+Apply this to $F=\cl G$. Then
+$\Delta(G)\ge n-1-2e(F)/n\ge35n/48-1\ge17n/24$ for $n\ge48$.
+Take $n_1=\max\{n_2,48,2400^6\}$ in Theorem~\ref{thm:main}
+with $\xi=1/24$.
+\end{proof}
+
+For a $K_4$-free graph $H$, let $\mathcal T$ range over packings of
+triangles, and let $u_{\mathcal T}$ be the matching deficiency after
+deleting their vertices. Every clique partition uses blocks of size
+one, two or three, so
+\[
+ 2\chi(\cl H)=|V(H)|-\max_{\mathcal T}(|\mathcal T|-u_{\mathcal T}).
+\]
+The behavior of a minimum partition can be described without a size
+restriction on its cliques.
+
+\begin{lemma}\label{lem:optimal}
+Choose a minimum-cardinality clique partition of a graph $H$ with as
+few singleton classes as possible. If it has $u'>0$ singletons, then
+$\delta(H)\le\alpha(H)-u'+1$.
+\end{lemma}
+\begin{proof}
+Delete the classes of order at least three, leaving $J$ and a maximum
+matching of deficiency $u'$. Let $D'$ be the vertices missed by some
+maximum matching of $J$, and let $S'$ be their neighbors outside $D'$
+in $J$. A vertex $x\in D'$ has no neighbor in the deleted classes.
+Otherwise expose $x$ and take a neighbor $y$ from such a class $Q$.
+The pair $xy$ and $Q-y$ use the same number of classes with fewer
+singletons.
+
+By Gallai--Edmonds~\cite{west}, $J[D']$ has $k'=|S'|+u'$
+factor-critical components. For any such component $F$, a maximum
+matching exposing a vertex there covers the other vertices of $F$
+by internal pairs. The outside classes are disjoint from $F$, so
+optimality implies $\chi(\cl F)=(|V(F)|+1)/2$. If
+$\delta(F)\ge\alpha(F)+1$, the rounded Reed palette of $\cl F$ is at
+most $(|V(F)|-1)/2$, since $F$ has odd order. This contradicts
+Rabern's inclusive bound~\cite[Section~4]{lonely}.
+Thus $\delta(F)\le\alpha(F)$. Extending an independent set of $F$ by
+one vertex from each other component gives $\alpha(F)\le\alpha(H)-k'+1$.
+All external neighbors of $F$ lie in $S'$, whence
+$\delta(H)\le\delta(F)+|S'|\le\alpha(H)-u'+1$.
+\end{proof}
+
+If $H$ were the complement of a critical obstruction with
+$\alpha(C)\le3$, then~\eqref{eq:degrees} and Lemma~\ref{lem:optimal}
+would give an optimal partition without singletons. It has $h-2$
+triangles, and its remaining vertices have a perfect matching.
+For every $v$, $\chi(C-v)=K$ and $\delta(H-v)\ge a+h-1>\alpha(H-v)$.
+Thus $H-v$ has $h-1$ triangles and a perfect matching on the remainder
+in an optimal partition. Returning $v$ as a singleton leaves
+$|\mathcal T|-u_{\mathcal T}=h-2$ in $H$. A $K$-coloring would
+require $h$. These statements bound the number of \emph{unmatched}
+vertices. Indeed a disjoint union of arbitrarily many edges is
+$K_4$-free and coincides with its triangle-free remainder. The general
+case $\alpha(G)=3$ outside the hypotheses of Corollary~\ref{cor:three}
+and the degree bounds remains open.
+
+\section{An additive bound from clique factors}\label{sec:factor}
+\begin{proposition}\label{prop:factor}
+For every $0<c<1$ and $\varepsilon>0$ there exist $\beta>0$ and $n_0$
+such that $n\ge n_0$, $\Delta\ge cn$ and $\omega\le\beta n$ imply
+$\chi(G)\le\Delta/2+\varepsilon n$.
+\end{proposition}
+\begin{proof}
+Put $\eta=\min(\varepsilon,1/2)$, $r=\max(4,\ceil{2/c})$ and
+$\mu=\eta/(2r)$. Knierim and Su~\cite[Theorem~1.2]{ks} give
+$\gamma>0,N_0$ such that an $N$-vertex graph $F$ has a $K_r$-factor
+if $r\mid N$, $N\ge N_0$, $\alpha(F)<\gamma N$ and
+$\delta(F)\ge(1-2/r+\mu)N$. Take $\beta=\gamma/2$ and
+$n_0=\max\{N_0,\ceil{4/\eta},4\}$. Set
+\[
+ q=\ceil{(\Delta+1+\eta n)/2},\qquad N=rq .
+\]
+Then $q\ge cn/2$ gives $N\ge n$, and $q\le3n/4+1\le n$.
+Add $N-n$ isolates to $G$ and take the complement $F$.
+We have $\alpha(F)=\omega\le\gamma n/2<\gamma N$ and
+\[
+ \delta(F)-(1-2/r)N=2q-(\Delta+1)\ge\eta n\ge\mu N .
+\]
+Restricting the factor cliques to $G$ uses at most $q$ colors.
+Finally $q\le\Delta/2+\eta n/2+3/2\le\Delta/2+\varepsilon n$.
+\end{proof}
+
+In particular, $\omega=o(n)$ gives $\chi\le\Delta/2+o(n)$ at every
+fixed positive degree density. When the hypotheses of
+Proposition~\ref{prop:factor} and $\omega\ge2\varepsilon n$ both hold,
+its upper bound is strictly smaller than $K(G)$. The existence of
+$\beta(c,\varepsilon)$ gives no assertion that this interval of clique
+sizes is nonempty. With $q=K(G)$, the exact padding margin becomes
+$2K(G)-(\Delta+1)\in\{\omega,\omega+1\}$. For $\omega=o(n)$ this is
+$o(N)$, while the factor theorem takes a fixed positive $\mu$ before
+specifying $\gamma$. A factor at this margin would give a $K(G)$-coloring
+with all classes of size at most $r$. Conversely any such coloring can
+be padded to a factor with the added vertices. The usual triangle-free
+space obstruction is excluded here. Indeed, a triangle-free set $A$
+of size at least $2N/r+1$ would give each of its vertices degree at
+most $N-|A|+\alpha(F)<(1-2/r)N+\omega$. Whether the exact margin
+suffices for the required coloring at smaller degree densities remains open.
+
+\section{Fractional coloring, substitutions and cuts}\label{sec:rounding}
+The fractional chromatic number $\chi_f$ is the minimum total weight of
+independent sets giving each vertex weight at least one. The fractional
+Reed bound holds for every graph~\cite{edking}. Even a regular critical
+graph of linear maximum degree can lose linearly many colors on passing
+from the fractional optimum to an integral coloring.
+
+\begin{proposition}\label{prop:cycles}
+Let $p=2k+1\in\{5,15\}$ and $t\ge1$. At each position of $C_p$ place
+the join of $t$ disjoint five-cycles, and completely join consecutive
+bags. The resulting graph $G_{p,t}$ has
+\[
+ n=5pt,\quad \delta=\Delta=15t-3,\quad \omega=4t,\quad
+ \alpha=2k,\quad \chi_f=\frac{5pt}{2k},\quad
+ \chi=\ceil{\frac{3pt}{k}}.
+\]
+It is vertex-critical exactly when $3t\equiv1\pmod k$. For $p=15$
+and $t\equiv5\pmod7$, the gap $\chi-\chi_f$ equals $n/70+6/7$ and
+$\Delta/n\to1/5$. For $p=5$ and odd $t\ge3$ the gap is $n/20+1/2$,
+with $\Delta\ge n/2$ and $\alpha=4$.
+\end{proposition}
+\begin{proof}
+Each vertex has $10t$ neighbors outside its bag and $5(t-1)+2$
+within. A clique uses at most two consecutive bags and at most $2t$
+vertices from each. An independent set uses at most $k$ nonconsecutive
+bags and two vertices from each. Both bounds are attained.
+Vertex transitivity gives $\chi_f\le n/\alpha$ by averaging the orbit of
+a maximum independent set. Total fractional coverage gives the reverse
+inequality.
+
+For completeness, the number of colors for uniform demand $b$ on the
+positions of $C_p$ is $\ceil{pb/k}$, the odd-cycle multicoloring
+formula~\cite{stahl}. Each color can occupy at most $k$ positions.
+Write $b=kj+s$, $0\le s<k$. The $p$ rotations of a fixed independent
+$k$-set give a $k$-fold coloring. Use this schedule $j$ times.
+If $s>0$, map $C_p$ to $C_{2s+1}$ by walking once around the shorter
+cycle and adding $k-s$ two-step backtracks. Pull back the $(2s+1)$
+rotations of an independent $s$-set. The total is $jp+2s+1$ when
+$s>0$, and $jp$ otherwise, attaining the lower bound.
+
+Here $b=3t$, since the five-cycles in a bag have disjoint palettes.
+Deleting a vertex lowers the demand of its bag by one, since the affected
+cycle becomes a four-vertex path. The capacity bound after deletion is
+$\ceil{(pb-1)/k}$, equal to the old optimum unless $b\equiv1\pmod k$.
+In that residue class, perform the $j$ full schedules and use two
+colors for the residual demand on the path of $p-1$ positions.
+This saves one color. The displayed gaps follow by subtraction.
+\end{proof}
+
+The same multicoloring argument gives $\chi(C_7[K_b])=\ceil{7b/3}$,
+where each bag is a $b$-clique. Here $\Delta=3b-1$, $\omega=2b$,
+$\alpha=3$ and $K=\ceil{5b/2}$. For $1\le b\le6$ equality with $K$
+occurs precisely for $b=1,2,4$. Vertex-criticality occurs precisely
+when $b\equiv1\pmod3$. Reed bounds for odd-hole expansions with equal
+bag chromatic numbers were already obtained by Fouquet and
+Vanherpe~\cite{fouquet}.
+
+On a common vertex set use the cut norm
+$\|A\|_\square=n^{-2}\max_{S,T}|\sum_{i\in S,j\in T}A_{ij}|$.
+\begin{corollary}\label{cor:edit}
+Deleting a matching of $pt$ edges from $G_{p,t}$ preserves $n,\Delta,\omega$
+and lowers $\chi$ from $\ceil{3pt/k}$ to $\ceil{2pt/k}$. The adjacency
+matrices differ in cut norm by $2/(5n)$. Both chromatic numbers are
+strictly below the common Reed palette.
+\end{corollary}
+\begin{proof}
+Delete one edge of every constituent five-cycle. Each resulting
+five-vertex path retains an edge and a vertex of degree two. Each bag
+now needs $2t$ colors, so the multicoloring formula gives the claimed
+drop, at least $pt/k-1$. The adjacency difference has one sign and
+$2pt$ nonzero entries, giving norm $2pt/n^2$, below one percent for
+$n>40$. Finally $3pt/k\le15t/2$ and
+$\ceil{15t/2}<\ceil{(19t-2)/2}=K(G_{p,t})$ for $t\ge1$.
+\end{proof}
+
+\begin{proposition}\label{prop:sub}
+Replace the $s$ vertices of a graph $F$ by nonempty graphs $B_i$,
+completely joining bags along the edges of $F$. For a nonempty graph
+$J$ put $E(J)=\chi(J)-(\Delta(J)+\omega(J)+1)/2$. The substitution
+$G$ satisfies $E(G)\le s+\max_i E(B_i)$.
+\end{proposition}
+\begin{proof}
+Let $b_i=\chi(B_i)$, $n_i=|V(B_i)|$, $w_i=\omega(B_i)$ and replace
+each bag by a clique of size $b_i$, obtaining $J$. Then $\chi(J)=\chi(G)$
+by the palette constraints between bags. The fractional program on
+base independent sets $I$ minimizes $\sum_I x_I$ subject to $x_I\ge0$
+and $\sum_{I\ni i}x_I\ge b_i$. Its optimum is $\chi_f(J)$. Project
+each color class of $J$ onto $F$ in one direction, and distribute each
+$x_I$ uniformly over choices of one vertex in each bag of $I$ in the
+other. Some basic optimum has at most $s$ positive variables. Rounding
+these up gives $\chi(J)\le\chi_f(J)+s$.
+
+Use the local fractional Reed bound~\cite[Theorem~2]{edking}, which
+upper-bounds $2\chi_f(J)$ by the maximum, over vertices, of the closed
+degree plus the maximum order of a clique through that vertex. In
+position $i$ the two terms are $\sum_{j\in N_F[i]}b_j$ and
+$\sum_{j\in Q}b_j$, where $Q$ is a base clique through $i$ of
+maximum demand. Pairing nonneighbors in each bag by a maximal matching
+in its complement gives $2b_j\le n_j+w_j$. Hence the sum is at most
+\[
+ 2b_i+\sum_{j\in N_F(i)} n_j+\sum_{j\in Q-\{i\}} w_j
+ \le\Delta(G)+\omega(G)+1+2E(B_i).
+\]
+For the last inequality use a maximum-degree vertex of $B_i$ and
+maximum cliques in the bags of $Q$. Taking the maximum proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:dense}
+For every $m\ge1$ there is a graph on ten cliques of order $m$ with
+$\chi=\omega=m$ and density $1-s/m$ across every pair, where
+$s=\ceil{m^{3/10}}$. In each pair the omitted edges contain a perfect
+matching, and the minimum number of omitted neighborhoods covering the
+opposite part is $\ceil{m/s}$.
+\end{proposition}
+\begin{proof}
+Label each clique cyclically modulo $m$. For parts $i<j$, omit the
+edges from label $x$ in $i$ to $x,x+1,\ldots,x+s-1$ in $j$. Each
+label class is independent and each part is a clique. The $s$ cyclic
+shifts give edge-disjoint perfect matchings, with $ms$ omissions in all.
+A neighborhood of omissions covers $s$ labels. Intervals starting at
+$0,s,2s,\ldots,(\ceil{m/s}-1)s$ cover all labels.
+\end{proof}
+Thus $\Theta(m^{7/10})$ is a covering number. Completing the pairs
+produces $K_{10m}$ even though their missing edge density tends to zero.
+There is also a general bound on the number of unmatched vertices in the
+present pair. If exactly $ms$ edges of $K_{m,m}$ are missing, some
+cyclic shift retains at least $m-s$ edges, by averaging over the $m$
+shifts. Thus at most $s$ vertices on each side need go unmatched.
+Deleting all edges at $s$ vertices on one side attains this bound.
+Lemma~\ref{lem:release} uses the actual adjacencies in the complement.
+
+\Needspace{6\baselineskip}
+\begin{proposition}\label{prop:cut}
+If $V(G)$ is partitioned into $k$-colorable parts, $k\ge1$, with
+$e_\times$ crossing edges, then $\chi(G)\le k+\fl{e_\times/k}$.
+\end{proposition}
+\begin{proof}
+Independently and uniformly permute the $k$ colors on each part.
+A crossing edge is monochromatic with probability $1/k$, so some
+choice leaves at most $\fl{e_\times/k}$ conflicts. Select one endpoint
+of each conflict and give each distinct selected vertex a fresh color.
+\end{proof}
+
+In particular a part of order at most $2K(G)$ is $K(G)$-colorable by
+Rabern's high-chromatic-number bound. Fewer than $K(G)$ crossing edges
+then suffice for exact gluing. The degree endpoint $2n/3$ and exact
+Reed coloring at arbitrary fixed positive degree density with sublinear
+clique number are left open by our results.
+
+\section*{Finite verification}
+The accompanying program enumerates, up to isomorphism, the 1,252 graphs
+of orders one through seven. It checks the exchange adjacencies on all
+4,058 partitions attaining the two objectives in Section~\ref{sec:packing},
+and the minimum-singleton bound under its own optimization criterion.
+It checks the Tutte--Berge counts on all 582 triangle-free graphs through
+order eight. Larger constructions exercise the degree hypotheses and
+nonempty sets of marked vertices. The program also checks integer
+instances of both degree proofs and constructs fractional and integral
+colorings attaining the cycle bounds. The proofs at arbitrary orders
+are analytic.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the linear
+maximum degree problem for Reed's conjecture, directed the proof strategy,
+and take responsibility for the content of the paper. AI assistants
+(Codex and Antigravity) contributed to proof exploration, verification
+scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{bpp} M. Bonamy, T. Perrett and L. Postle, Colouring graphs with sparse
+neighbourhoods: Bounds and applications, \emph{J. Combin. Theory Ser. B}
+\textbf{155} (2022), 278--317.
+\bibitem{edking} K. Edwards and A. D. King, A superlocal version of Reed's
+conjecture, \emph{Electron. J. Combin.} \textbf{21} (2014), no.~4, P4.48.
+\bibitem{fouquet} J.-L. Fouquet and J.-M. Vanherpe, Reed's conjecture on hole
+expansions, \arx{1205.0731} (2012).
+\bibitem{flz} J. Fox, P.-S. Loh and Y. Zhao, The critical window for the
+classical Ramsey--Tur\'an problem, \emph{Combinatorica} \textbf{35} (2015),
+no.~4, 435--476.
+\bibitem{hurley} E. Hurley, R. de Joannis de Verclos and R. J. Kang,
+An improved procedure for colouring graphs of bounded local density,
+\emph{Adv. Combin.} (2022), Paper No.~7, 33 pp.
+\bibitem{kingreed} A. D. King and B. A. Reed, A short proof that $\chi$ can
+be bounded $\varepsilon$ away from $\Delta+1$ towards $\omega$,
+\arx{1211.1410}.
+\bibitem{ks} C. Knierim and P. Su, $K_r$-factors in graphs with low independence
+number, \emph{J. Combin. Theory Ser. B} \textbf{148} (2021), 60--83,
+\arx{1912.00230}.
+\bibitem{kohl} A. Kohl and I. Schiermeyer, Some results on Reed's conjecture
+about $\omega,\Delta$, and $\chi$ with respect to $\alpha$,
+\emph{Discrete Math.} \textbf{310} (2010), no.~9, 1429--1438.
+\bibitem{rabern} L. Rabern, A note on Reed's conjecture,
+\emph{SIAM J. Discrete Math.} \textbf{22} (2008), no.~2, 820--827,
+\arx{math/0604499}.
+\bibitem{lonely} L. Rabern, Coloring and the lonely graph,
+preprint, \arx{0707.1069} (2007).
+\bibitem{rs} B. Randerath and I. Schiermeyer, On Reed's conjecture about
+$\omega,\Delta$ and $\chi$, in \emph{Graph Theory in Paris}, Trends in
+Mathematics, Birkh\"auser, 2006, 339--346.
+\bibitem{reed} B. Reed, $\omega$, $\Delta$, and $\chi$,
+\emph{J. Graph Theory} \textbf{27} (1998), no.~4, 177--212.
+\bibitem{stahl} S. Stahl, $n$-tuple colorings and associated graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{20} (1976), no.~2, 185--203.
+\bibitem{west} D. B. West, A short proof of the Berge--Tutte formula and
+the Gallai--Edmonds structure theorem, \emph{European J. Combin.}
+\textbf{32} (2011), no.~5, 674--676.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below. CC BY 4.0 applies to the manuscript; MIT applies to the verification program and its output."
+title: "Reed's bound above two thirds of the order"
+version: "1.0.0"
+date-released: "2026-12-09"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: https://orcid.org/0009-0009-2486-2485
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: https://orcid.org/0009-0008-3096-1669
+preferred-citation:
+  type: unpublished
+  title: "Reed's bound above two thirds of the order"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  license: CC-BY-4.0
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: https://orcid.org/0009-0009-2486-2485
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: https://orcid.org/0009-0008-3096-1669

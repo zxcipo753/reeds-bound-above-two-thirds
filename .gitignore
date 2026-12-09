@@ -1,0 +1,11 @@
+notes/
+probes/
+lit/
+src/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log
+*.out

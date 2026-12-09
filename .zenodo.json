@@ -1,0 +1,19 @@
+{
+  "title": "Reed's bound above two thirds of the order",
+  "version": "1.0.0",
+  "publication_date": "2026-12-09",
+  "publisher": "Zenodo",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For a finite simple graph of order <i>n</i>, maximum degree &Delta; and clique number &omega;, we prove Reed's bound &chi; &le; &lceil;(&Delta; + &omega; + 1)/2&rceil; when &Delta; &ge; 2<i>n</i>/3 + 100<i>n</i><sup>5/6</sup>. At every order, &Delta; &ge; 7<i>n</i>/8 also suffices. The proof uses clique partitions of the complement of a critical induced subgraph, exchanges that enlarge a triangle-free remainder, and its matching deficiency.</p><p>The Ramsey&ndash;Tur&aacute;n theorem for four-cliques gives exact coloring for sufficiently large graphs of independence number at most three and clique number at most a sufficiently small fixed fraction of the order. The Knierim&ndash;Su clique-factor theorem gives &chi; &le; &Delta;/2 + <i>o</i>(<i>n</i>) for sublinear clique number at every fixed positive degree density. Critical cycle expansions exhibit linear gaps between integral and fractional coloring.</p>",
+  "creators": [
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485", "affiliations": []},
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669", "affiliations": []}
+  ],
+  "contributors": [
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485", "type": "ContactPerson", "affiliations": []}
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["graph coloring", "Reed's conjecture", "maximum degree", "clique partitions", "matching deficiency"]
+}
